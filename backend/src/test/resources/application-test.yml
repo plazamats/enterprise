@@ -1,0 +1,46 @@
+spring:
+  datasource:
+    password: test
+  data:
+    redis:
+      host: localhost
+  mail:
+    host: localhost
+management:
+  health:
+    redis:
+      enabled: false
+    mail:
+      enabled: false
+app:
+  frontend-url: http://localhost:5173
+  jwt:
+    secret: test-only-jwt-secret-with-more-than-thirty-two-bytes-0123456789
+  refresh:
+    secure-cookie: false
+  security:
+    bcrypt-strength: 4
+    mfa-encryption-key: MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=
+  rate-limit:
+    store: memory
+    login:
+      limit: 1000
+      window: 1m
+    login-per-email:
+      limit: 1000
+      window: 1m
+    register:
+      limit: 1000
+      window: 1m
+    forgot-password:
+      limit: 1000
+      window: 1m
+    refresh:
+      limit: 1000
+      window: 1m
+    mfa:
+      limit: 1000
+      window: 1m
+    default-rule:
+      limit: 100000
+      window: 1m
