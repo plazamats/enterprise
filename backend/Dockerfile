@@ -5,7 +5,7 @@ RUN mvn -B -ntp dependency:go-offline
 COPY src ./src
 RUN mvn -B -ntp -DskipTests package
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:24-jre
 RUN groupadd -r iam && useradd -r -g iam -M iam
 WORKDIR /app
 COPY --from=build /build/target/enterprise-iam-1.0.0.jar app.jar
